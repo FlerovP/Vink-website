@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import type { CountryRate } from "@/lib/rates";
 import { useCurrency } from "@/components/CurrencyProvider";
 
@@ -291,6 +291,7 @@ const worldDots: [number, number][] = [
 /* ─── Types ─── */
 interface CountryWithGeo {
   country: string;
+  countryRu: string;
   code: string;
   x: number;
   y: number;
@@ -306,6 +307,8 @@ interface Props {
 export default function CoverageMap({ rates }: Props) {
   const prefersReduced = useReducedMotion();
   const t = useTranslations("coverage");
+  const locale = useLocale();
+  const isRu = locale === "ru";
   const { format } = useCurrency();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
@@ -322,6 +325,7 @@ export default function CoverageMap({ rates }: Props) {
       if (geo) {
         result.push({
           country: rate.country,
+          countryRu: rate.countryRu,
           code: geo.code,
           x: geo.x,
           y: geo.y,
@@ -523,7 +527,7 @@ export default function CoverageMap({ rates }: Props) {
                     </div>
                     <div className="flex flex-col items-center gap-0.5">
                       <span className="text-[9px] sm:text-[11px] font-semibold text-gray-700 whitespace-nowrap drop-shadow-sm">
-                        {activeCarousel.country}
+                        {isRu ? activeCarousel.countryRu : activeCarousel.country}
                       </span>
                       <span className="text-[9px] sm:text-[11px] font-bold text-cyan whitespace-nowrap bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm">
                         {format(activeCarousel.pricePerGB)}/GB
@@ -563,7 +567,7 @@ export default function CoverageMap({ rates }: Props) {
                     {/* Info */}
                     <div className="flex flex-col">
                       <span className="text-sm font-semibold text-gray-800 whitespace-nowrap">
-                        {hoveredCountry.country}
+                        {isRu ? hoveredCountry.countryRu : hoveredCountry.country}
                       </span>
                       <span className="text-sm font-bold text-cyan whitespace-nowrap">
                         {format(hoveredCountry.pricePerGB)}/GB

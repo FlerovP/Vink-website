@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import type { CountryRate } from "@/lib/rates";
 import CountryPopup from "@/components/CountryPopup";
 import { useCurrency } from "@/components/CurrencyProvider";
@@ -43,12 +43,18 @@ export default function RatesSearch({ rates }: RatesSearchProps) {
   const [selectedRate, setSelectedRate] = useState<CountryRate | null>(null);
   const prefersReduced = useReducedMotion();
   const t = useTranslations("ratesPage");
+  const locale = useLocale();
+  const isRu = locale === "ru";
   const { format } = useCurrency();
 
   const filtered = useMemo(() => {
     if (!query.trim()) return rates;
     const q = query.toLowerCase().trim();
-    return rates.filter((r) => r.country.toLowerCase().includes(q));
+    return rates.filter(
+      (r) =>
+        r.country.toLowerCase().includes(q) ||
+        r.countryRu.toLowerCase().includes(q),
+    );
   }, [rates, query]);
 
   return (
@@ -120,7 +126,7 @@ export default function RatesSearch({ rates }: RatesSearchProps) {
                 {/* Country + Price */}
                 <div className="flex-1 min-w-0">
                   <h3 className="text-xs sm:text-sm font-medium text-gray-700 truncate">
-                    {rate.country}
+                    {isRu ? rate.countryRu : rate.country}
                   </h3>
                   <p className="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">
                     {format(rate.pricePerGB)}

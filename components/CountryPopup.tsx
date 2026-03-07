@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { siteConfig } from "@/config/site";
 import type { CountryRate } from "@/lib/rates";
 import { useCurrency } from "@/components/CurrencyProvider";
@@ -14,6 +14,8 @@ interface CountryPopupProps {
 
 export default function CountryPopup({ rate, onClose }: CountryPopupProps) {
   const t = useTranslations("popup");
+  const locale = useLocale();
+  const isRu = locale === "ru";
   const { format } = useCurrency();
 
   // Close on Escape
@@ -81,7 +83,7 @@ export default function CountryPopup({ rate, onClose }: CountryPopupProps) {
                 {rate.flag}
               </span>
               <h3 className="text-xl font-bold text-gray-900 mt-3">
-                {rate.country}
+                {isRu ? rate.countryRu : rate.country}
               </h3>
               <p className="text-gray-500 text-sm mt-1">
                 {t("from")}{" "}

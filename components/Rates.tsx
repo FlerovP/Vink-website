@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { CountryRate } from "@/lib/rates";
 import CountryPopup from "@/components/CountryPopup";
@@ -44,6 +44,8 @@ export default function Rates({ rates }: RatesProps) {
   const prefersReduced = useReducedMotion();
   const [selectedRate, setSelectedRate] = useState<CountryRate | null>(null);
   const t = useTranslations("rates");
+  const locale = useLocale();
+  const isRu = locale === "ru";
   const { format } = useCurrency();
 
   return (
@@ -118,7 +120,7 @@ export default function Rates({ rates }: RatesProps) {
                 {/* Country + Price */}
                 <div className="flex-1 min-w-0">
                   <h3 className="text-sm font-medium text-gray-700 truncate">
-                    {rate.country}
+                    {isRu ? rate.countryRu : rate.country}
                   </h3>
                   <p className="text-xl font-bold text-gray-900 mt-0.5">
                     {format(rate.pricePerGB)}
