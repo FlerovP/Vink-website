@@ -140,6 +140,23 @@
     0 0 80px rgba(40, 117, 255, 0.12);
 }
 
+/* USP cards: calm hover, only a slightly deeper shadow */
+.usp-card {
+  transition: box-shadow 0.3s ease;
+}
+
+.usp-card:hover {
+  box-shadow:
+    0 8px 30px rgba(40, 117, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usp-card {
+    transition: none;
+  }
+}
+
 .glow-text {
   text-shadow:
     0 0 40px rgba(0, 89, 249, 0.3),

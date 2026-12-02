@@ -38,32 +38,6 @@ const iconMap: Record<string, React.ReactNode> = {
   ),
 };
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-const cardVariantsReduced = {
-  hidden: { opacity: 1 },
-  visible: { opacity: 1 },
-};
-
 export default function USPGrid() {
   const prefersReduced = useReducedMotion();
   const t = useTranslations("usps");
@@ -96,22 +70,21 @@ export default function USPGrid() {
           </motion.h2>
         </div>
 
-        {/* Cards Grid */}
+        {/* Cards Grid: the whole grid fades in once, no slide or stagger */}
         <motion.div
-          variants={prefersReduced ? undefined : containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={prefersReduced ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {siteConfig.uspIcons.map((icon, i) => (
-            <motion.div
+            <div
               key={i}
-              variants={prefersReduced ? cardVariantsReduced : cardVariants}
-              className="group relative rounded-2xl p-6 sm:p-8 glass glow-cyan-hover transition-all duration-300 hover:-translate-y-1 cursor-default"
+              className="usp-card relative rounded-2xl p-6 sm:p-8 glass cursor-default"
             >
               {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan/10 to-aqua/10 flex items-center justify-center text-cyan mb-5 group-hover:scale-110 transition-transform duration-300">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan/10 to-aqua/10 flex items-center justify-center text-cyan mb-5">
                 {iconMap[icon] || iconMap.globe}
               </div>
 
@@ -122,10 +95,7 @@ export default function USPGrid() {
               <p className="text-sm text-gray-500 leading-relaxed">
                 {t(`items.${i}.description`)}
               </p>
-
-              {/* Hover glow accent */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-br from-cyan/[0.03] to-aqua/[0.03]" />
-            </motion.div>
+            </div>
           ))}
         </motion.div>
       </div>
