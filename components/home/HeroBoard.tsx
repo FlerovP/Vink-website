@@ -10,7 +10,9 @@ import { DownloadButton, Footnote } from "./ui";
 
 const CITY_TILES = 9;
 const PRICE_TILES = 5;
-const ROTATE_MS = 6000;
+const ROTATE_MS = 7000;
+/** rows start flipping one after another, top to bottom */
+const ROW_STAGGER_MS = 140;
 
 export default function HeroBoard({
   prices,
@@ -74,7 +76,7 @@ export default function HeroBoard({
             <span>{t("boardPrice")}</span>
           </div>
           <ul>
-            {rows.map((c) => {
+            {rows.map((c, r) => {
               const usd = prices[c.country];
               const city = locale === "ru" ? c.ru : c.en;
               return (
@@ -85,8 +87,14 @@ export default function HeroBoard({
                   <span className="sr-only">
                     {city}: {fmt(usd)} / 1 {locale === "ru" ? "ГБ" : "GB"}
                   </span>
-                  <SplitFlap text={city} length={CITY_TILES} />
-                  <SplitFlap text={tiles(usd)} length={PRICE_TILES} variant="price" align="right" />
+                  <SplitFlap text={city} length={CITY_TILES} startDelay={r * ROW_STAGGER_MS} />
+                  <SplitFlap
+                    text={tiles(usd)}
+                    length={PRICE_TILES}
+                    variant="price"
+                    align="right"
+                    startDelay={r * ROW_STAGGER_MS + 250}
+                  />
                 </li>
               );
             })}
