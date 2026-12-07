@@ -10,7 +10,8 @@ export interface CountryRate {
   country: string;
   countryRu: string;
   flag: string;
-  pricePerGB: number; // USD per 1 GB
+  pricePerGB: number; // USD per 1 GB (cheapest network in the country)
+  maxPricePerGB?: number; // USD per 1 GB (most expensive network)
   operatorCount: number;
 }
 
@@ -406,7 +407,7 @@ export async function fetchRates(): Promise<CountryRate[]> {
     // Group by country, collect all rates
     const byCountry = new Map<
       string,
-      { minRate: number; count: number }
+      { minRate: number; maxRate: number; count: number }
     >();
 
     for (const entry of raw) {
@@ -416,20 +417,22 @@ export async function fetchRates(): Promise<CountryRate[]> {
       const existing = byCountry.get(entry.CountryName);
       if (existing) {
         existing.minRate = Math.min(existing.minRate, rate);
+        existing.maxRate = Math.max(existing.maxRate, rate);
         existing.count += 1;
       } else {
-        byCountry.set(entry.CountryName, { minRate: rate, count: 1 });
+        byCountry.set(entry.CountryName, { minRate: rate, maxRate: rate, count: 1 });
       }
     }
 
     // Convert to CountryRate array
     const rates: CountryRate[] = [];
-    for (const [country, { minRate, count }] of byCountry) {
+    for (const [country, { minRate, maxRate, count }] of byCountry) {
       rates.push({
         country,
         countryRu: NAMES_RU[country] || country,
         flag: FLAGS[country] || "🏳️",
         pricePerGB: Math.round(minRate * 1024 * 100) / 100, // per GB, 2 decimals
+        maxPricePerGB: Math.round(maxRate * 1024 * 100) / 100,
         operatorCount: count,
       });
     }

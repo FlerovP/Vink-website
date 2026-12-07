@@ -25,18 +25,25 @@ const STORAGE_KEY = "vink_currency";
 export function CurrencyProvider({
   exchangeRates,
   children,
+  defaultCurrency = "USD",
+  allowed,
 }: {
   exchangeRates: ExchangeRates;
   children: React.ReactNode;
+  /** Initial currency when nothing is saved (falls back to USD if no rate) */
+  defaultCurrency?: string;
+  /** Restrict which saved currencies are honoured (e.g. ["KZT", "USD"]) */
+  allowed?: string[];
 }) {
-  const [currency, setCurrencyState] = useState("USD");
+  const initial = exchangeRates[defaultCurrency] ? defaultCurrency : "USD";
+  const [currency, setCurrencyState] = useState(initial);
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && exchangeRates[saved]) {
+    if (saved && exchangeRates[saved] && (!allowed || allowed.includes(saved))) {
       setCurrencyState(saved);
     }
-  }, [exchangeRates]);
+  }, [exchangeRates, allowed]);
 
   const setCurrency = useCallback((code: string) => {
     setCurrencyState(code);

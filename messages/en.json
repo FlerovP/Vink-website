@@ -191,5 +191,193 @@
     "send": "Send",
     "close": "Close chat",
     "error": "Sorry, something went wrong. Please try again."
+  },
+  "home": {
+    "common": {
+      "currency": "Currency"
+    },
+    "header": {
+      "nav": {
+        "rates": "Rates",
+        "how": "How it works",
+        "phones": "Phones",
+        "faq": "FAQ"
+      },
+      "login": "Log in",
+      "download": "Get the app",
+      "menu": "Menu"
+    },
+    "hero": {
+      "title1": "Where to next?",
+      "title2": "Your data is already there.",
+      "lead": "One eSIM, {count} countries. Pay per gigabyte — no packages, and your balance never expires.",
+      "cta": "Get the app",
+      "allCountries": "All {count} countries",
+      "boardWhere": "DESTINATION",
+      "boardPrice": "PER GB, FROM",
+      "footnoteKzt": "Lowest rate among the country's partner networks as of {date}, converted at {rate} ₸/$. Actual price depends on the network your eSIM connects to.",
+      "footnoteUsd": "Lowest rate among the country's partner networks as of {date}. Actual price depends on the network your eSIM connects to."
+    },
+    "balance": {
+      "title": "One balance, every trip",
+      "lead": "Top up once — data is charged at the local rate, and whatever you don't use waits for your next trip.",
+      "step1": "Top up",
+      "step1Note": "Once. The eSIM is free, no service fee.",
+      "step2": "A trip to {city}",
+      "step2Note": "{gb} GB at {price} per gigabyte.",
+      "step3": "Off to {city}",
+      "step3Note": "{left} left over — at {price} per gigabyte, that's enough.",
+      "gb": "GB",
+      "realtime": "See your balance and usage in the app in real time.",
+      "cta": "Get the app",
+      "footnote": "Example based on the lowest network rates as of {date}, rounded. Actual price depends on the network."
+    },
+    "calc": {
+      "title": "What will your trip cost?",
+      "lead": "Pick a country and how much data — see the cost before you fly.",
+      "country": "Country",
+      "popular": "Popular",
+      "allCountries": "All countries",
+      "gb": "How much data",
+      "gbUnit": "GB",
+      "result": "Your data will cost",
+      "from": "from",
+      "range": "Depending on the network: {low} – {high}",
+      "hint": "Not sure how much you need? Top up the minimum — the rest won't go to waste.",
+      "cta": "Get the app and top up",
+      "footnote": "*Lowest rate among the country's partner networks. Actual price depends on the network your eSIM connects to."
+    },
+    "reasons": {
+      "title": "Why VINK SIM",
+      "items": {
+        "0": {
+          "title": "No packages",
+          "text": "No guessing between 5 and 10 GB. Use 2.3 GB, pay for 2.3 GB."
+        },
+        "1": {
+          "title": "Balance never expires",
+          "text": "Install the eSIM once and keep it. Your balance waits for your next trip, however far off it is."
+        },
+        "2": {
+          "title": "Know the price upfront",
+          "text": "Every country's rate is shown before you go; your balance and usage are in the app in real time."
+        }
+      }
+    },
+    "rates": {
+      "title": "Price per GB in {count} countries",
+      "lead": "Rates update automatically. “From” is the lowest rate among the country's networks.",
+      "search": "Where are you going?",
+      "colCountry": "COUNTRY",
+      "colPrice": "PER GB, FROM",
+      "operators": "{count, plural, one {# network} other {# networks}}",
+      "empty": "No such country. Check the spelling — or you've discovered one.",
+      "footnote": "*Lowest rate among the country's partner networks as of {date}. Actual price depends on the network your eSIM connects to.",
+      "showAll": "All {count} countries",
+      "showPopular": "Popular only"
+    },
+    "phone": {
+      "title": "Check your phone in 10 seconds",
+      "lead": "Dial *#06#. If you see an EID, your phone supports eSIM.",
+      "iphone": "On iPhone: Settings → General → About → look for EID.",
+      "unlocked": "Your phone must be carrier-unlocked.",
+      "dial": "Dial on your phone",
+      "screen": "You'll see",
+      "eidHint": "There's an EID — eSIM is supported.",
+      "cta": "Get the app"
+    },
+    "setup": {
+      "title": "Three ways to install the eSIM",
+      "lead": "Pick what's easiest — it takes a few minutes. Best done at home before you fly: you'll need internet.",
+      "items": {
+        "0": {
+          "tag": "Fastest",
+          "title": "In the app",
+          "text": "Install the eSIM right from the VINK SIM app — nothing to type."
+        },
+        "1": {
+          "tag": "From another screen",
+          "title": "With a QR code",
+          "text": "Open the QR code, say on your laptop, and scan it with your phone camera."
+        },
+        "2": {
+          "tag": "No QR at hand",
+          "title": "Manually",
+          "text": "Copy the activation details from the app and enter them in your phone's cellular settings."
+        }
+      },
+      "dataOnly": "VINK SIM is mobile data only: no phone number or calls. Your main SIM stays in the phone — call and text via messaging apps."
+    },
+    "about": {
+      "title": "Who's behind VINK",
+      "text": "VINK SIM is built by Vink Corp. LLP, a Kazakhstan company based in Almaty. We're the service layer: local partner networks provide the connection; we handle your eSIM, balance and support.",
+      "company": "Company",
+      "companyValue": "Vink Corp. LLP, BIN {bin}, Almaty",
+      "email": "Email",
+      "phone": "Phone",
+      "cta": "Contact support"
+    },
+    "docs": {
+      "offer": "Public offer",
+      "refund": "Refund policy",
+      "privacy": "Privacy",
+      "terms": "Terms of use"
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": {
+        "0": {
+          "q": "Do I need to buy a data package?",
+          "a": "No. You top up a balance and data is charged per MB at the local rate. You pay for what you use."
+        },
+        "1": {
+          "q": "How much will I spend?",
+          "a": "Use the calculator above. You'll see the rate before your trip, and your balance and usage in the app in real time."
+        },
+        "2": {
+          "q": "Does my balance expire?",
+          "a": "No. Your balance stays until you use it, and the eSIM stays on your phone — no need to install a new one."
+        },
+        "3": {
+          "q": "Will it work on my phone?",
+          "a": "If your phone supports eSIM and is carrier-unlocked, yes. Dial *#06# and look for an EID."
+        },
+        "4": {
+          "q": "What about my number and WhatsApp?",
+          "a": "Your main SIM stays in the phone, so calls and texts work as usual. VINK SIM handles mobile data only — WhatsApp and other messengers run over it."
+        },
+        "5": {
+          "q": "Do I get a phone number?",
+          "a": "No, VINK SIM is data-only. Use messaging apps for calls and texts."
+        },
+        "6": {
+          "q": "Why “from”?",
+          "a": "Most countries have several networks with different rates. “From” is the lowest; the full range is in the calculator and the app."
+        },
+        "7": {
+          "q": "How do I top up?",
+          "a": "By card in the app, from {minTopUp}. We charge no service fee; your bank may charge for currency conversion."
+        },
+        "8": {
+          "q": "Can I get a refund?",
+          "a": "Your balance doesn't expire, so it'll usually just wait for your next trip. If something went wrong, email info@vinksim.com — we review requests under our refund policy within 10 business days."
+        },
+        "9": {
+          "q": "How do I install the eSIM?",
+          "a": "Three ways: in the app, with a QR code or manually. It takes a few minutes; best done at home before you fly — you'll need internet."
+        }
+      }
+    },
+    "final": {
+      "title": "One eSIM for every trip",
+      "text": "Install it now, top up from {minTopUp} — whatever's left waits for your next trip.",
+      "cta": "Get the app"
+    },
+    "footer": {
+      "tagline": "Mobile data in 180+ countries. One eSIM, pay per megabyte.",
+      "docs": "Documents",
+      "contacts": "Contacts",
+      "legal": "BIN {bin}, Almaty, Kazakhstan"
+    }
   }
 }

@@ -1,18 +1,17 @@
 import { NextIntlClientProvider, useMessages } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Inter } from "next/font/google";
+import { Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { siteConfig } from "@/config/site";
 import SupportChat from "@/components/SupportChat";
-import LoadingSplash from "@/components/LoadingSplash";
 import CookieBanner from "@/components/CookieBanner";
 
-const inter = Inter({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-onest",
 });
 
 type Props = {
@@ -70,9 +69,8 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = (await import(`../../messages/${locale}.json`)).default;
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={onest.variable}>
       <body>
-        <LoadingSplash />
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
           <SupportChat />
