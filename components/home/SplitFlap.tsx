@@ -12,8 +12,9 @@ import { useReducedMotion } from "framer-motion";
  * (rotateX 90° → 0). Tiles start left to right with a small stagger.
  */
 
-/** Order of characters on the drum. Unknown characters flip directly. */
-const DRUM = " АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЬЭЮЯABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$.,₸";
+/** Separate drums, so cities never pass through digits or ₸ and prices never
+ *  pass through letters. Characters outside a shared drum flip directly. */
+const DRUMS = [" АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", " ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789"];
 /** ms per single flip (must be ≥ 2 × --flap-half in globals.css) */
 const STEP_MS = 90;
 /** Max intermediate characters before landing on the target */
@@ -24,13 +25,18 @@ const STAGGER_MS = 45;
 /** Characters the drum passes through to get from `from` to `to` (ends with `to`). */
 function drumPath(from: string, to: string): string[] {
   if (from === to) return [];
-  const iTo = DRUM.indexOf(to);
-  const iFrom = DRUM.indexOf(from);
-  if (iTo < 0 || iFrom < 0) return [to];
-  const dist = (iTo - iFrom + DRUM.length) % DRUM.length;
+  const drum = DRUMS.find((d) => d.includes(from) && d.includes(to));
+  if (!drum) return [to];
+  const iTo = drum.indexOf(to);
+  const iFrom = drum.indexOf(from);
+  const dist = (iTo - iFrom + drum.length) % drum.length;
   const n = Math.min(dist, MAX_STEPS);
   const seq: string[] = [];
-  for (let k = n - 1; k >= 0; k--) seq.push(DRUM[(iTo - k + DRUM.length) % DRUM.length]);
+  for (let k = n - 1; k >= 0; k--) {
+    const c = drum[(iTo - k + drum.length) % drum.length];
+    // skip the blank flap mid-walk: it would flash the tile's empty colour
+    if (c !== " " || k === 0) seq.push(c);
+  }
   return seq;
 }
 

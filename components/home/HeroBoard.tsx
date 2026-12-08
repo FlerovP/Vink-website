@@ -81,7 +81,9 @@ export default function HeroBoard({
               const city = locale === "ru" ? c.ru : c.en;
               return (
                 <li
-                  key={c.country}
+                  /* keyed by position, not country: the same tiles must stay
+                     mounted so they flip from the old city to the new one */
+                  key={r}
                   className="flex items-center justify-between border-t border-[#E1E7F0] py-[7px] sm:py-2.5 px-0.5 sm:px-1"
                 >
                   <span className="sr-only">
